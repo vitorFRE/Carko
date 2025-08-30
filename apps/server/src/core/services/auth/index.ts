@@ -1,8 +1,8 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { openAPI } from "better-auth/plugins";
-import { db } from "../db";
-import * as schema from "../db/schema/auth";
+import { db } from "../../database";
+import * as schema from "../../database/schemas/auth";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {

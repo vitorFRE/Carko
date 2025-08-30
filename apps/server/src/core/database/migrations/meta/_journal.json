@@ -15,6 +15,20 @@
       "when": 1756348796095,
       "tag": "0001_glorious_prowler",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1756584629724,
+      "tag": "0002_sudden_karma",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1756585151541,
+      "tag": "0003_uneven_pestilence",
+      "breakpoints": true
     }
   ]
 }
