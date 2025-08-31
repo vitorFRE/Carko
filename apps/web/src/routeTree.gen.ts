@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as DashboardVehiclesRouteImport } from './routes/_dashboard/vehicles'
 import { Route as DashboardLoginRouteImport } from './routes/_dashboard/login'
 import { Route as DashboardDashboardRouteImport } from './routes/_dashboard/dashboard'
 
@@ -28,6 +29,11 @@ const SiteIndexRoute = SiteIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SiteRoute,
 } as any)
+const DashboardVehiclesRoute = DashboardVehiclesRouteImport.update({
+  id: '/vehicles',
+  path: '/vehicles',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardLoginRoute = DashboardLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -42,11 +48,13 @@ const DashboardDashboardRoute = DashboardDashboardRouteImport.update({
 export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardDashboardRoute
   '/login': typeof DashboardLoginRoute
+  '/vehicles': typeof DashboardVehiclesRoute
   '/': typeof SiteIndexRoute
 }
 export interface FileRoutesByTo {
   '/dashboard': typeof DashboardDashboardRoute
   '/login': typeof DashboardLoginRoute
+  '/vehicles': typeof DashboardVehiclesRoute
   '/': typeof SiteIndexRoute
 }
 export interface FileRoutesById {
@@ -55,19 +63,21 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/_dashboard/dashboard': typeof DashboardDashboardRoute
   '/_dashboard/login': typeof DashboardLoginRoute
+  '/_dashboard/vehicles': typeof DashboardVehiclesRoute
   '/_site/': typeof SiteIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/dashboard' | '/login' | '/'
+  fullPaths: '/dashboard' | '/login' | '/vehicles' | '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/dashboard' | '/login' | '/'
+  to: '/dashboard' | '/login' | '/vehicles' | '/'
   id:
     | '__root__'
     | '/_dashboard'
     | '/_site'
     | '/_dashboard/dashboard'
     | '/_dashboard/login'
+    | '/_dashboard/vehicles'
     | '/_site/'
   fileRoutesById: FileRoutesById
 }
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteIndexRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_dashboard/vehicles': {
+      id: '/_dashboard/vehicles'
+      path: '/vehicles'
+      fullPath: '/vehicles'
+      preLoaderRoute: typeof DashboardVehiclesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/_dashboard/login': {
       id: '/_dashboard/login'
       path: '/login'
@@ -119,11 +136,13 @@ declare module '@tanstack/react-router' {
 interface DashboardRouteChildren {
   DashboardDashboardRoute: typeof DashboardDashboardRoute
   DashboardLoginRoute: typeof DashboardLoginRoute
+  DashboardVehiclesRoute: typeof DashboardVehiclesRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardDashboardRoute: DashboardDashboardRoute,
   DashboardLoginRoute: DashboardLoginRoute,
+  DashboardVehiclesRoute: DashboardVehiclesRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(

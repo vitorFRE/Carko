@@ -23,11 +23,11 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   head: () => ({
     meta: [
       {
-        title: "my-better-t-app",
+        title: "meu carrinho",
       },
       {
         name: "description",
-        content: "my-better-t-app is a web application",
+        content: "meu carrinho é um aplicativo para gerenciar seu carro com IA",
       },
     ],
     links: [
@@ -56,7 +56,7 @@ function RootComponent() {
         <div className='h-svh'>{isFetching ? <Loader /> : <Outlet />}</div>
         <Toaster richColors />
       </ThemeProvider>
-      <TanStackRouterDevtools position='bottom-left' />
+      {/*  <TanStackRouterDevtools position='bottom-left' /> */}
       <ReactQueryDevtools position='bottom' buttonPosition='bottom-right' />
     </>
   );
